@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五次元経営 - 新しい経営の形</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        nav ul li a:hover {
+            opacity: 0.8;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s;
+            animation-fill-mode: backwards;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1s ease 0.4s;
+            animation-fill-mode: backwards;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .dimensions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .dimension-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-align: center;
+        }
+
+        .dimension-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .dimension-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .dimension-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .features {
+            background: #f8f9fa;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 1.5rem;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .testimonials {
+            background: white;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .testimonial-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            font-size: 4rem;
+            color: #667eea;
+            position: absolute;
+            top: -10px;
+            left: 20px;
+            opacity: 0.3;
+        }
+
+        .testimonial-author {
+            margin-top: 1rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links li {
+            margin: 0 1rem;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.8;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul li {
+                margin-left: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .cta-section h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">五次元経営</div>
+            <ul>
+                <li><a href="#concept">コンセプト</a></li>
+                <li><a href="#dimensions">5つの次元</a></li>
+                <li><a href="#features">特徴</a></li>
+                <li><a href="#testimonials">お客様の声</a></li>
+                <li><a href="#contact">お問い合わせ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>五次元経営で未来を創る</h1>
+            <p>従来の枠を超えた、多角的な視点からの新しい経営手法</p>
+            <a href="#contact" class="cta-button">無料相談を申し込む</a>
+        </div>
+    </section>
+
+    <section id="concept" class="section">
+        <div class="container">
+            <h2 class="section-title">五次元経営とは</h2>
+            <p style="text-align: center; font-size: 1.1rem; max-width: 800px; margin: 0 auto;">
+                五次元経営は、従来の経営手法に5つの重要な次元を統合した革新的なアプローチです。
+                財務、顧客、プロセス、学習と成長、そして社会的価値の5つの次元から
+                組織を多角的に分析し、持続可能な成長を実現します。
+            </p>
+        </div>
+    </section>
+
+    <section id="dimensions" class="section" style="background: #f8f9fa;">
+        <div class="container">
+            <h2 class="section-title">5つの次元</h2>
+            <div class="dimensions">
+                <div class="dimension-card">
+                    <div class="dimension-icon">💰</div>
+                    <h3>第1次元：財務</h3>
+                    <p>収益性と財務健全性を追求し、持続可能な成長基盤を構築します。投資効率の最適化と資本配分の戦略的管理を実現。</p>
+                </div>
+                <div class="dimension-card">
+                    <div class="dimension-icon">👥</div>
+                    <h3>第2次元：顧客</h3>
+                    <p>顧客価値の最大化と長期的な関係構築を重視。顧客満足度の向上と新たな価値提供を追求します。</p>
+                </div>
+                <div class="dimension-card">
+                    <div class="dimension-icon">⚙️</div>
+                    <h3>第3次元：プロセス</h3>
+                    <p>業務プロセスの効率化と最適化を推進。デジタル化とイノベーションにより競争優位を確立します。</p>
+                </div>
+                <div class="dimension-card">
+                    <div class="dimension-icon">📚</div>
+                    <h3>第4次元：学習と成長</h3>
+                    <p>組織の学習能力と人材育成を強化。知識創造と継続的なイノベーションの文化を醸成します。</p>
+                </div>
+                <div class="dimension-card">
+                    <div class="dimension-icon">🌍</div>
+                    <h3>第5次元：社会的価値</h3>
+                    <p>ESGとSDGsへの貢献を通じて、社会との共生を実現。持続可能な社会の構築に貢献します。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="section features">
+        <div class="container">
+            <h2 class="section-title">五次元経営の特徴</h2>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">🎯</div>
+                    <h3>統合的アプローチ</h3>
+                    <p>5つの次元を統合し、組織全体の最適化を実現</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📊</div>
+                    <h3>データドリブン</h3>
+                    <p>各次元の KPI を設定し、データに基づく意思決定</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔄</div>
+                    <h3>継続的改善</h3>
+                    <p>PDCAサイクルによる継続的な改善と進化</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🚀</div>
+                    <h3>イノベーション促進</h3>
+                    <p>多角的視点から新たな価値創造を推進</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🤝</div>
+                    <h3>ステークホルダー重視</h3>
+                    <p>全てのステークホルダーとの共創関係を構築</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">♻️</div>
+                    <h3>持続可能性</h3>
+                    <p>長期的視点での持続可能な成長を実現</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="section testimonials">
+        <div class="container">
+            <h2 class="section-title">お客様の声</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p>五次元経営の導入により、財務面だけでなく、社員のモチベーションと顧客満足度が大幅に向上しました。特に社会的価値の創造が企業ブランドの向上に繋がっています。</p>
+                    <div class="testimonial-author">株式会社〇〇 代表取締役 山田太郎様</div>
+                </div>
+                <div class="testimonial-card">
+                    <p>プロセスの最適化と学習組織への転換により、イノベーションが加速しました。五次元の視点から経営を見直すことで、新たな成長機会を発見できました。</p>
+                    <div class="testimonial-author">〇〇製造株式会社 経営企画部長 鈴木花子様</div>
+                </div>
+                <div class="testimonial-card">
+                    <p>ESG経営とビジネス成長の両立に悩んでいましたが、五次元経営のフレームワークにより、明確な道筋が見えてきました。持続可能な成長を実現できています。</p>
+                    <div class="testimonial-author">〇〇商事株式会社 CEO 佐藤次郎様</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="cta-section">
+        <div class="container">
+            <h2>五次元経営で組織を変革</h2>
+            <p>貴社の持続可能な成長を実現するお手伝いをさせてください</p>
+            <a href="mailto:info@5d-management.com" class="cta-button" style="background: white; color: #667eea;">お問い合わせ・無料相談</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <ul class="footer-links">
+                <li><a href="#concept">コンセプト</a></li>
+                <li><a href="#dimensions">5つの次元</a></li>
+                <li><a href="#features">特徴</a></li>
+                <li><a href="#testimonials">お客様の声</a></li>
+                <li><a href="#contact">お問い合わせ</a></li>
+            </ul>
+            <p>&copy; 2024 五次元経営. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // スムーススクロール
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const headerOffset = 80;
+                    const elementPosition = target.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // スクロールアニメーション
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.dimension-card, .feature-item, .testimonial-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
